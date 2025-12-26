@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>응시정보 삭제</title>
+</head>
+<body>
+    <a th:href="@{/}">HOME</a>
+    <h2>[ 응시정보 삭제 ]</h2>
+
+    <table border="1">
+        <tr>
+            <th>이름</th>
+            <td><span th:text="${user.name}"></span></td>
+        </tr>
+        <tr>
+            <th>이메일</th>
+            <td><span th:text="${user.email}"></span></td>
+        </tr>
+        <tr>
+            <th>응시날짜</th>
+            <td><span th:text="${#temporals.format(user.examDate, 'yy.MM.dd HH:mm:ss')}"></span></td>
+        </tr>
+    </table>
+    <form th:action="@{/delete}" method="post">
+
+        <input type="hidden" name="examId" th:value="${user.examId}">
+        비밀번호 입력:
+        <input type="password" name="password">
+        <button type="submit">삭제</button>
+
+    </form>
+
+    <script th:if="${error}">
+        alert(`[[${error}]]`);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Java 시험</title>
+    <script>
+        function validateForm() {
+
+            // 응시자 정보
+            const name = document.getElementsByName("name")[0].value.trim();
+            const email = document.getElementsByName("email")[0].value.trim();
+            const password = document.getElementsByName("password")[0].value.trim();
+
+            if (!name) {
+                alert("이름을 입력하세요.");
+                return false;
+            }
+            if (!email) {
+                alert("이메일을 입력하세요.");
+                return false;
+            }
+            if (!password) {
+                alert("비밀번호를 입력하세요.");
+                return false;
+            }
+
+            // 1~3번 (라디오)
+            const q1 = document.querySelector("input[name='q1']:checked");
+            const q2 = document.querySelector("input[name='q2']:checked");
+            const q3 = document.querySelector("input[name='q3']:checked");
+
+            if (!q1) {
+                alert("1번 문항을 선택하세요.");
+                return false;
+            }
+            if (!q2) {
+                alert("2번 문항을 선택하세요.");
+                return false;
+            }
+            if (!q3) {
+                alert("3번 문항을 선택하세요.");
+                return false;
+            }
+
+            // 4~5번 (주관식)
+            const q4 = document.getElementsByName("q4")[0].value.trim();
+            const q5 = document.getElementsByName("q5")[0].value.trim();
+
+            if (!q4) {
+                alert("4번 문항을 입력하세요.");
+                return false;
+            }
+            if (!q5) {
+                alert("5번 문항을 입력하세요.");
+                return false;
+            }
+
+            // 모든 항목 통과
+            return true;
+        }
+    </script>
+
+</head>
+<body>
+    <a th:href="@{/}">HOME</a>
+    <h2>[ Java 시험 ]</h2>
+
+    <form th:action="@{test}" method="post" onsubmit="return validateForm();">
+        <fieldset>
+            <legend>응시자 정보</legend>
+                이름 : <input type="text" name="name" th:value="${dto.name}"><br>
+                이메일 : <input type="email" name="email" th:value="${dto.email}"><br>
+                비밀번호 :<input type="password" name="password" th:value="${dto.password}">
+        </fieldset>
+
+        <br>
+
+
+        <fieldset>
+            <legend>시험 문제</legend>
+
+            <p><strong>1번. Java에서 문자열(String) 내용 비교로 올바른 것은?</strong></p>
+
+            ① <input type="radio" name="q1" value="1" th:checked="${dto.q1 == '1'}"> == <br>
+            ② <input type="radio" name="q1" value="2" th:checked="${dto.q1 == '2'}"> equals() <br>
+            ③ <input type="radio" name="q1" value="3" th:checked="${dto.q1 == '3'}"> compareTo() <br>
+            ④ <input type="radio" name="q1" value="4" th:checked="${dto.q1 == '4'}"> != <br>
+
+            <br><hr>
+
+            <p><strong>2번. 오버로딩에 대한 설명으로 옳은 것은?</strong></p>
+
+            ① <input type="radio" name="q2" value="1" th:checked="${dto.q2 == '1'}"> 반환 타입만 다르면 오버로딩이 된다. <br>
+            ② <input type="radio" name="q2" value="2" th:checked="${dto.q2 == '2'}"> 접근 제어자가 같아야만 오버로딩이 된다. <br>
+            ③ <input type="radio" name="q2" value="3" th:checked="${dto.q2 == '3'}"> 메소드 이름이 같고 매개변수 목록(개수/타입/순서)이 다르면 오버로딩이다.<br>
+            ④ <input type="radio" name="q2" value="4" th:checked="${dto.q2 == '4'}"> static 메서드만 오버로딩할 수 있다. <br>
+
+
+            <br><hr>
+
+            <p><strong>3번. 배열 길이를 얻는 올바른 코드는?</strong></p>
+
+            ① <input type="radio" name="q3" value="1" th:checked="${dto.q3 == '1'}"> arr.length <br>
+            ② <input type="radio" name="q3" value="2" th:checked="${dto.q3 == '2'}"> arr.size() <br>
+            ③ <input type="radio" name="q3" value="3" th:checked="${dto.q3 == '3'}"> arr.length() <br>
+            ④ <input type="radio" name="q3" value="4" th:checked="${dto.q3 == '4'}"> arr.getLength() <br>
+
+            <br><hr>
+
+            <p><strong>4번. Java에서 클래스를 상속받을 때 사용하는 키워드는?</strong></p>
+            <input type="text" name="q4" style="width:200px;" th:value="${dto.q4}">
+
+            <br><hr>
+
+            <p><strong>5번. 예외가 발생할 가능성이 있는 코드를 감싸서 예외를 처리할 때 사용하는 키워드는?</strong></p>
+            <input type="text" name="q5" style="width:200px;" th:value="${dto.q5}">
+
+            <br><hr>
+
+            <button type="submit">제출</button>
+
+        </fieldset>
+
+    </form>
+    <script th:if="${msg}">
+        alert(`[[${msg}]]`);
+    </script>
+
+</body>
+</html>

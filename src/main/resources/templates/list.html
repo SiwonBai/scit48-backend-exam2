@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>LIST</title>
+</head>
+<body>
+    <a th:href="@{/}">HOME</a>
+    <h1>[ JAVA 시험 응시 결과 ]</h1>
+
+    <a th:href="@{/list(sort='date')}">응시일순</a> |
+    <a th:href="@{/list(sort='name')}">이름순</a> |
+    <a th:href="@{/list(sort='score')}">성적순</a>
+    <br><br>
+
+    <table border="1">
+        <tr>
+            <th>이름</th>
+            <th>이메일</th>
+            <th>1번</th>
+            <th>2번</th>
+            <th>3번</th>
+            <th>4번</th>
+            <th>5번</th>
+            <th>점수</th>
+            <th>응시일</th>
+            <th>결과</th>
+            <th>삭제</th>
+        </tr>
+        <tr th:each="user : ${userList}">
+            <td th:text="${user.name}"></td>
+            <td th:text="${user.email}"></td>
+            <td th:text="${user.q1}"></td>
+            <td th:text="${user.q2}"></td>
+            <td th:text="${user.q3}"></td>
+            <td th:text="${user.q4}"></td>
+            <td th:text="${user.q5}"></td>
+            <td th:text="${user.score}"></td>
+            <td th:text="${#temporals.format(user.examDate, 'yyyy-MM-dd HH:mm:ss')}"></td>
+            <td th:text="${user.result ? 'Pass' : 'Fail'}"></td>
+            <td>
+                <a th:href="@{/delete(examId=${user.examId})}">X</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
